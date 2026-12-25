@@ -1,0 +1,419 @@
+\documentclass[aps,prl,onecolumn,superscriptaddress,longbibliography,nofootinbib,floatfix,11pt]{revtex4-2}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,bm,graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{orcidlink}
+\newcommand{\ph}{\hat{\bm p}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Real}{\operatorname{Re}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\newcommand{\Lref}[1]{\csname Leq:#1\endcsname}
+\input{eqnums}
+\begin{document}
+\title{Supplemental Material for ``Gravitational Nonlinear Hall Effect of Light in Kerr Scattering''}
+\author{Shokhzod Jumaniyozov\,\orcidlink{0009-0009-6254-5608}}
+\email{sh.jumaniyozov@newuu.uz}
+\affiliation{School of Physics, Harbin Institute of Technology, Harbin 150001, People's Republic of China}
+\affiliation{Kimyo International University in Tashkent, Shota Rustaveli Street 156, Tashkent 100121, Uzbekistan}
+
+\author{Javlon Rayimbaev\,\orcidlink{0000-0001-9293-1838}}
+\email{javlon@astrin.uz}
+\affiliation{School of Physics, Harbin Institute of Technology, Harbin 150001, People's Republic of China}
+\affiliation{Department of Mathematics and Natural Sciences, Gulf University for Science and Technology, Mishref, Kuwait}
+\affiliation{Tashkent State Technical University, Tashkent 100095, Uzbekistan}
+
+\author{Chengxun Yuan\,\orcidlink{0000-0002-2308-6703}}
+\email[Corresponding author: ]{yuancx@hit.edu.cn}
+\affiliation{School of Physics, Harbin Institute of Technology, Harbin 150001, People's Republic of China}
+
+
+\maketitle
+
+This document gives the derivations behind the Letter, the numerical tables, and a guide to the scripts. Equation numbers without the letter S refer to the Letter. Units are $G=c=\hbar=1$ except where $\hbar$ is written to count orders of the wavelength. The helicity is $h=\pm1$. In sections on waves of general spin it is written $s$. File names in typewriter font refer to the folder \texttt{code} of the public repository~\cite{Repo}, which also holds the data.
+
+\section{Maxwell's equations as a Schr\"odinger equation}
+
+For the slowly rotating field we use isotropic coordinates,
+\begin{equation}
+\dd s^2=-N^2\dd t^2+\psi^4(\dd\bm x-\bm w\,\dd t)^2,\qquad N=\frac{1-M/2r}{1+M/2r},\quad\psi=1+\frac M{2r},\quad\bm w=\frac{2\bm J\times\bm x}{(\psi^2r)^3}.
+\label{metric}
+\end{equation}
+Define $E_i=F_{i0}$, $B^i=\frac12\epsilon_{ijk}F_{jk}$, $D^i=\sqrt{-g}\,F^{0i}$, and $H_i=\frac12\epsilon_{ijk}\sqrt{-g}\,F^{jk}$, with the sign of $D^i$ chosen so that $\bm D=\bm E$ in flat space. Maxwell's equations then have their flat form in terms of $(\bm E,\bm B,\bm D,\bm H)$ \cite{Plebanski1960}. For the metric (\ref{metric}), with $\sqrt{-g}=N\psi^6$, the constitutive relations are
+\begin{equation}
+\bm E=v\bm D-\bm w\times\bm B,\qquad \bm H=v\bm B+\bm w\times\bm D,\qquad v=N/\psi^2,
+\label{const}
+\end{equation}
+exactly in $\bm w$. The script \texttt{check\_maxwell.py} verifies Eq.~(\ref{const}) by symbolic inversion of the metric. With $\bm F=\bm D+i\bm B$ it follows that $\bm E+i\bm H=v\bm F+i\bm w\times\bm F$, and
+\begin{equation}
+i\partial_t\bm F=\nabla\times(v\bm F+i\bm w\times\bm F)=(\bm S\cdot\bm p)(v+\bm S\cdot\bm w)\bm F,
+\end{equation}
+because $(\bm S\cdot\bm p)\bm F=\nabla\times\bm F$ and $(\bm S\cdot\bm w)\bm F=i\bm w\times\bm F$. The negative helicity is carried by $\bm D-i\bm B$. The Killing energy is $\frac12\int\bm F^\dagger(v+\bm S\cdot\bm w)\bm F\,\dd^3x$, so $\mathcal M^{1/2}\bm F$ evolves with the Hermitian Hamiltonian $\mathcal M^{1/2}(\bm S\cdot\bm p)\mathcal M^{1/2}$, $\mathcal M=v+\bm S\cdot\bm w$.
+
+
+\section{Band projection to second order}
+
+Projection of Eq.~(\Lref{maxwell}) on the band of helicity $s$ gives, to all orders in $v$ and to first order in $\bm w$,
+\begin{equation}
+H_s=vp+\bm w\cdot\bm p+\frac{s\hbar}{2}\,\ph\cdot(\nabla\times\bm w)+H_2,
+\label{band}
+\end{equation}
+\begin{equation}
+H_2=\frac{\hbar^2p}{4}\,g_{ij}\Big[\partial_i\partial_jv+\frac{\partial_iv\,\partial_jv}{v}+(\ph\cdot\nabla)\partial_iw_j+\frac{\partial_iv\,\partial_jw_\parallel}{v}-\frac{w_i\,\partial_j(\ph\cdot\nabla v)}{v}-\frac{w_\parallel\,\partial_iv\,\partial_jv}{v^2}\Big],
+\label{H2}
+\end{equation}
+with $w_\parallel=\ph\cdot\bm w$, $g_{ij}=(\delta_{ij}-\hat p_i\hat p_j)/2p^2$, and $\{x_i,x_j\}=-s\hbar\,\epsilon_{ijk}\hat p_k/p^2$. For $\bm w=0$ this is Eq.~(\Lref{H2}).
+
+\subsection{Method}
+Let $H(\bm x,\bm p)$ be the Weyl symbol of the Hamiltonian, computed with the star product to second order in $\hbar$. We choose the rotation $V(\bm p)$ that takes $\hat{\bm z}$ to $\ph$ by the shortest path, followed by the change to the circular basis. Then $V^\dagger(\bm S\cdot\bm p)V=p\,{\rm diag}(1,-1,0)$ and the connection $iV^\dagger\partial_pV$ vanishes at $\ph=\hat{\bm z}$. The matrix $\mathcal U_0=V(1+\kappa)$ diagonalizes the leading symbol to first order in $\bm w$, where $\kappa$ is anti-Hermitian and linear in $\bm w$. The product $\mathcal U_0^\dagger\star\mathcal U_0=1+u$ differs from unity at $O(\hbar)$, and
+\begin{equation}
+\mathcal U=\mathcal U_0\star\Big(1-\frac u2+\frac38\,u\star u\Big)
+\end{equation}
+is unitary to $O(\hbar^2)$. The photon band then has the symbol $H_s=[\mathcal U^\dagger\star H\star\mathcal U]_{++}+\sum_{n\ne+}|W_{+n}|^2/(E_+-E_n)$, where $W$ is the off-diagonal part at $O(\hbar)$ and $E_n\in\{0,-vp\}$. At the chosen point the canonical and the covariant positions coincide, so the symbol is the band Hamiltonian in covariant coordinates.
+
+The result at $\bm x=0$, $\bm p=\hat{\bm z}$ is a finite polynomial in the Taylor coefficients of $v$ and $\bm w$. The script \texttt{moyal\_projection.py} evaluates it with Gaussian rational numbers, so no rounding occurs. Table~\ref{tab:coef} lists the nonzero coefficients. Covariance under rotations and scaling $v\to cv$, $\bm p\to c'\bm p$ then give Eqs.~(\ref{band}) and (\ref{H2}).
+
+\begin{table}[h]
+\caption{Nonzero terms of $H_2$ for $\ph=\hat{\bm z}$ and $v(0)=1$, in units of $\hbar^2/p$, with $i=1,2$ (no sum). Terms with $\partial_3^2v$ and $(\partial_3v)^2$ vanish.}
+\label{tab:coef}
+\begin{tabular}{lcccccc}
+\hline\hline
+term & $\partial_i\partial_iv$ & $(\partial_iv)^2$ & $\partial_3\partial_iw_i$ & $\partial_iv\,\partial_iw_3$ & $w_i\,\partial_i\partial_3v$ & $w_3(\partial_iv)^2$\\
+\hline
+coefficient & $1/8$ & $1/8$ & $1/8$ & $1/8$ & $-1/8$ & $-1/8$\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+As a second test, \texttt{check\_projection.py} switches on all Taylor coefficients at once with random rational values, subject to $\nabla\cdot\bm w=0$. Both the $O(\hbar)$ term and $H_2$ agree with Eqs.~(\ref{band}) and (\ref{H2}) exactly in all four trials.
+
+\subsection{Difference from a c-number force}
+The action of Ref.~\cite{Akiba2026} contains $-\frac{\hbar^2}2G_{ij}\dot p_i\dot p_j$ with $G_{ij}=(\delta_{ij}-\hat p_i\hat p_j)/(vp^3)=2g_{ij}/(vp)$ and $\dot{\bm p}=-p\nabla v$. This is an energy $\hbar^2p\,g_{ij}\partial_iv\,\partial_jv/v$. In Maxwell's theory the operator is $\frac12\{v(\bm x),\bm S\cdot\bm p\}$ for $\bm w=0$. In the band basis $\bm x\to\bm x+\hbar\bm A$, where $\bm A$ is the matrix-valued connection, so the coupling between the photon band ($+$) and the longitudinal band ($0$) is
+\begin{equation}
+\tfrac12\{\hbar\bm A\cdot\nabla v,\,p\lambda\}_{+0}=\tfrac12\hbar p(1+0)\,\bm A_{+0}\cdot\nabla v,
+\end{equation}
+one half of the value for a classical force $p\nabla v$. Second-order perturbation theory with the gap $vp$ gives $\frac14\hbar^2p\,g_{ij}\partial_iv\partial_jv/v$, the second term of Eq.~(\ref{H2}). The expansion of $v(\bm x+\hbar\bm A)$ to second order gives the term with $\partial_i\partial_jv$.
+
+\section{Scalar reference wave}
+
+The minimally coupled wave equation on the metric (\Lref{metric}) is
+\begin{equation}
+(\partial_t+\bm w\cdot\nabla)^2\varphi=\frac{N}{\psi^6}\,\partial_i(N\psi^2\partial_i\varphi).
+\end{equation}
+With $\sigma^2=N/\psi^6$ and $\varphi=\sigma\chi$ the static operator is $K=-\sigma\,\partial_iN\psi^2\partial_i\,\sigma$. Canonical quantization at first order in $\bm w$ gives the one-particle Hamiltonian
+\begin{equation}
+H^{\rm scalar}=K^{1/2}+\tfrac12\big(K^{1/4}WK^{-1/4}+K^{-1/4}WK^{1/4}\big),\qquad W=\bm w\cdot\bm p.
+\end{equation}
+The pair terms are linear in $\bm w$ and contribute only at second order. The $O(\hbar^2)$ part of the second term is $-\frac12\{L,\{L,W\}\}$ with $L=\frac12\ln(vp)$. Since $\{L,\cdot\}=\{vp,\cdot\}/(2vp)$ and $vp$ is conserved along static rays, this is a second time derivative and leaves no phase, to all orders in $v$. At first order in $G$ the scalar $O(\hbar^2)$ symbol equals the photon symbol term by term. With $\nabla^2v=0$ and $\nabla\cdot\bm w=0$ both are
+\begin{equation}
+H_2=-\frac{\hbar^2}{8p}\,(\ph\cdot\nabla)^2(v+w_\parallel)
+\label{total}
+\end{equation}
+ (\texttt{eikonal\_2pm.py}).
+
+\section{Local velocity at first order in $G$}
+
+In the noncanonical band coordinates $\dot x_i=\{x_i,H_s\}$, which adds $-(s\hbar/p^2)[\nabla H\times\ph]_i$ to $\partial H/\partial p_i$. Two helicity-even terms of $O(\hbar^2)$ are linear in $\bm J$. One is $\partial H_2/\partial\bm p$, and the other comes from the force of the Faraday term $\frac{s\hbar}2\ph\cdot(\nabla\times\bm w)$. Their sum is $\dot{\bm x}_J=\partial H_2/\partial\bm p|_J-(\hbar^2/2p^2)\nabla[\ph\cdot(\nabla\times\bm w)]\times\ph$. For motion in the equatorial plane
+\begin{equation}
+\dot{\bm x}_J=\frac{3\hbar^2J}{4p^2r^4}\Big[(13\chi^2-20\chi^4-1)\hat{\bm\varphi}-4q\chi(2-5\chi^2)\hat{\bm r}\Big],\qquad \chi=\ph\cdot\hat{\bm r},\quad q=\ph\cdot\hat{\bm\varphi}.
+\end{equation}
+The static part of Eq.~(\ref{total}) gives in the same way $\dot{\bm x}_M=(\hbar^2M/4p^2r^3)[6\chi\hat{\bm r}+(1-9\chi^2)\ph]$. Since $\bm w=2\nabla\times(\bm J/r)$, one has $\ph\cdot(\nabla\times\bm w)=2(\ph\cdot\nabla)(\bm J\cdot\nabla)r^{-1}$. All terms are therefore derivatives along the ray, and their integrals over a complete ray vanish. The script \texttt{check\_velocity.py} confirms the closed forms and the vanishing integrals, also for an inclined ray. The local velocity depends on the choice of the position variable, and only the integrated effects are observable. On the way the displacement away from the mass is
+\begin{equation}
+\delta y(t)=-\frac{Mb}{2\omega^2r^3}-\frac{aM\,(8t^2-b^2)}{4\omega^2r^5},\qquad r^2=t^2+b^2,
+\label{transient}
+\end{equation}
+for a corotating ray. It falls as $r^{-3}$, whereas the shift of second order in $G$ grows as $R\,M^2/\omega^2b^4$. The latter dominates at the screen for $R\gg b\,(b/M)^{1/4}$.
+
+For the velocity of Ref.~\cite{Akiba2026} the result is similar. The part linear in the potential integrates to zero displacement. The component of the quadratic part along $\hat{\bm y}$ is $22\,(M^2/\omega^2)\,tb/r^6$, which is odd in $t$ and also integrates to zero. The linear part leaves a momentum at second order in $G$, computed in the comparison with Ref.~\cite{Akiba2026} below.
+
+\section{Phase at second order in $G$}
+
+Let $h=h_{\rm free}+V+\dots$ be the band Hamiltonian. The phase between free states follows from the Magnus series. At second order in $G$ it is minus the time integral of the second-order Hamiltonian along the straight ray, minus half the time-ordered integral of the brackets of first-order terms. For the difference between light and scalar wave the canonical brackets drop out, because the $O(\hbar^2)$ symbols agree at first order. What remains is
+\begin{equation}
+\Phi=-\int\dd t\,\big(H_2-H_2^{\rm scalar}\big)-\frac12\iint_{t>t'}\big[\{V,U'\}_\Omega+\{U,V'\}_\Omega\big],
+\label{magnus}
+\end{equation}
+with $V=(v-1)p$, $U=(s/2)\,\ph\cdot(\nabla\times\bm w)$, a prime for evaluation at $t'$, and $\{f,g\}_\Omega=-(s/p^2)\,\ph\cdot(\nabla f\times\nabla g)$. The bracket of $V$ with itself through the Berry curvature is linear in $s$ and vanishes in the equatorial plane, where all forces lie in the plane of the ray.
+
+\emph{Mass term.} On the ray $\bm x=(t,-b,0)$ we use $\dd(\ph\cdot\nabla v)/\dd t=v(\ph\cdot\nabla)^2v-|\nabla_\perp v|^2$ and conservation of $vp$. Relative to the operator $\frac12\{v,p\}$ the photon phase is
+\begin{equation}
+-\frac1{4\omega}\int\Big[\nabla^2v-\frac{|\nabla_\perp v|^2}{2v}\Big]\dd t .
+\end{equation}
+At second order in $G$ the scalar wave has the same phase as $\frac12\{v,p\}$. With $v=1-2M/r+9M^2/4r^2+\dots$, $\int\dd t\,r^{-4}=\pi/2b^3$, and $\int\dd t\,b^2r^{-6}=3\pi/8b^3$ this gives $-\frac14(\frac{9\pi}4-\frac{3\pi}4)M^2/\omega b^3=-(3\pi/8)M^2/\omega b^3$. Table~\ref{tab:static} compares the reference points in use. The phase of light alone depends on the operator ordering chosen as reference. Only the difference from another wave, here the scalar one, is observable. The last row is the phase of the squared-gradient term of Ref.~\cite{Akiba2026} by itself. It is 2 times the third row but $8/3$ times the first, so no single factor relates the two theories at the level of phases. The comparison free of this ambiguity is that of the Hamiltonians in the subsection ``Difference from a c-number force'' above.
+
+\begin{table}[h]
+\caption{Static phases at second order in $G$, in units of $M^2/\omega b^3$ (\texttt{static\_comparison.py}).}
+\label{tab:static}
+\begin{tabular}{lc}
+\hline\hline
+photon, measured from the Weyl-ordered $v|\bm p|$ & $-9\pi/32$\\
+scalar wave, measured from the Weyl-ordered $v|\bm p|$ & $+3\pi/32$\\
+photon minus scalar wave, Eq.~(\Lref{Phi}) & $-3\pi/8$\\
+c-number-force action of Ref.~\cite{Akiba2026} & $-3\pi/4$\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\emph{Rotation term.} The $\bm w$-dependent terms of $H_2-H_2^{\rm scalar}$ integrate to zero. For the ray $\bm x=(t,-b,0)$ with $\bm J=J\hat{\bm z}$ the Berry term needs only $\partial_yV=-2M\omega b/r^3$ and $\partial_zU=3sJt/r^5$ and equals
+\begin{equation}
+-\frac{3s^2MJb}{\omega}\iint_{t>t'}\Big[\frac{t'}{r^3r'^5}-\frac{t}{r^5r'^3}\Big].
+\end{equation}
+ The inner integrals are elementary, $\int_{-\infty}^tt'r'^{-5}\dd t'=-1/3r^3$ and $\int_{t'}^\infty tr^{-5}\dd t=1/3r'^3$, so the double integral is $-\frac23\int r^{-6}\dd t=-\pi/4b^5$, and the phase is $+(3\pi/4)s^2MJ/\omega b^4$. The script \texttt{eikonal\_2pm.py} confirms both terms with exact integration.
+
+
+\section{Exit direction of the packet: symbol calculus}
+
+\subsection{Reference bundle and projected operators}
+Let $\mathcal P(\bm k)$ project on helicity $h$, and let Op$(f)$ be the Weyl operator of a scalar phase-space function $f(\bm x,\bm k)$ that acts on each component of $\bm F$. With the distribution (\Lref{W}),
+\begin{equation}
+\int\dd^3x\,\dd^3k\;W f=\langle\bm F|\,Q(f)\,|\bm F\rangle,\qquad Q(f)=\mathcal P\,{\rm Op}(f)\,\mathcal P .
+\end{equation}
+The average over the ray bundle is thus exactly the expectation value of $Q(\hat k_y^{\rm GO})$, where $\hat k^{\rm GO}_y(\bm x,\bm k)$ is the final direction of the ray that starts at $(\bm x,\bm k)$. The wave gives the expectation value of $e^{i\hat C}\hat k_ye^{-i\hat C}$. The shift is the symbol of the difference, evaluated at the center of the packet, up to corrections of relative order $w^2/b^2$ and $\bar\lambda^2/w^2$.
+
+Two rules are needed through relative order $\hbar^2$. For products,
+\begin{equation}
+Q(f)Q(g)=Q\big(f\star g-g_{ij}\,\partial_if\,\partial_jg\big)+\text{terms odd in }h,
+\label{product}
+\end{equation}
+because $\mathcal Pf(1-\mathcal P)g\mathcal P$ contains $\mathcal P(\partial_i\mathcal P)(\partial_j\mathcal P)\mathcal P=(g_{ij}-\frac i2\Omega_{ij})\mathcal P$. The band position $\hat{\bm X}=Q(\bm x)$ has the ordinary Weyl calculus with a Berry curvature, and $Q(f)={\rm Op}_X(f+\frac12g_{ij}\partial_i\partial_jf)$. The last relation gives $\langle x_ix_j\rangle_{\rm energy}=\langle x_ix_j\rangle_{\rm band}+g_{ij}$ and Eq.~(\Lref{metric}). The total angular momentum is $\hat{\bm J}=Q(\bm x\times\bm k+h\hat{\bm k})$. With Eq.~(\ref{product}), and because $g_{ij}\delta_{ij}k^2=1=h^2$, one finds $\hat J^2+\frac14=Q(L^2-\frac54)$ for light, $\bm L=\bm x\times\bm k$, exactly as for a scalar wave.
+
+\subsection{Scalar wave}
+To first order in $a$ the scalar eigenphases are diagonal in $\ell$ and $m$, so that $\hat C=-2\delta(\hat L,\hat L_z)$ with $\hat L^2=\hat J^2+\frac14$. In the variable $\ln r$ the radial equation is $u''+Q_ru=0$, and
+\begin{equation}
+2\delta=2\,{\rm f.p.}\!\int\Big[Q_r^{1/2}-\frac{Q_r''}{48\,Q_r^{3/2}}\Big]\dd\ln r+\dots
+\end{equation}
+The script \texttt{coefficient.py} expands this in $M$ and $a$ and integrates term by term. The result is Eq.~(\Lref{delta2}). At $O(Ma)$ it reproduces the expansion of the exact $-4aMm\omega^2/\ell(\ell+1)$. The script \texttt{scalar\_symbol.py} computes the Weyl symbols of the functions of $\hat L^2$, $\hat L_z$, and $k$ through $\hbar^2$ with explicit star products in the six-dimensional phase space. At $O(M)$ and $O(Ma)$ the $\hbar^2$ parts vanish identically, as the theorem demands. At second order it gives the numbers quoted in Appendix B of the Letter. The script \texttt{symbol\_calculus.py} evaluates the double commutator $\frac12\{c_1,\partial_yc_1\}$ with the third-order Moyal term and, for light, with all helicity-even terms from the projectors. Its component along $\hat{\bm y}$ vanishes in all cases.
+
+\subsection{Light}
+The generator of light differs from the scalar one in three ways (\texttt{light\_minus\_scalar.py}). (i) The eigenphase changes by $\Delta$ of Eq.~(\ref{universal}), which contributes $-\Delta$. (ii) Spheroidal waves of spin weight $-h$ mix $\ell$ and $\ell\pm1$ at first order in $a\omega$. The resulting off-diagonal operator is $-a\omega h\,[\hat k_z-hL_z/L^2]\,C'(L)/L$ in symmetrized form. Its even part on an equatorial ray is $a\omega L_zC'(L)/L^3$. (iii) A function $C(L^2,L_z)$ of projected operators has, by Eq.~(\ref{product}), the additional symbol $-\frac12g_{ij}$ contracted with two gradients,
+\begin{equation}
+-\tfrac12\big[2A\,C_{AA}+2L_z\,C_{AL_z}\big],\qquad A=L^2 .
+\end{equation}
+Table~\ref{tab:gen} lists the terms. At first order in $G$ they cancel. At second order their sum agrees with the independent result from the local Hamiltonian, which is $-\Phi$ plus the profile term.
+
+\begin{table}[h]
+\caption{Generator of light minus that of the scalar wave on an equatorial ray. First-order rows in units of $M/\omega b^2$ (static) and $aM/\omega b^3$ (rotation), second-order rows in units of $M^2/\omega b^3$ and $aM^2/\omega b^4$.}
+\label{tab:gen}
+\begin{tabular}{llcccc}
+\hline\hline
+order & & eigenphase & mixing & metric, Eq.~(\ref{product}) & sum\\
+\hline
+$G$ & static & $-2$ & $0$ & $2$ & $0$\\
+$G$ & rotation & $0$ & $4$ & $-4$ & $0$\\
+$G^2$ & static & $-3\pi/2$ & $0$ & $45\pi/16$ & $21\pi/16$\\
+$G^2$ & rotation & $3\pi$ & $15\pi/4$ & $-45\pi/4$ & $-9\pi/2$\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection{Shift out of the plane}
+The part of the double commutator that is odd in $h$ comes from the Berry curvature. With $c_1=4Mk\ln\rho$,
+\begin{equation}
+\delta n_z=\frac1{2k}\{c_1,\partial_zc_1\}_\Omega=-\frac h{2k^3}\,\hat{\bm k}\cdot(\nabla c_1\times\nabla\partial_zc_1)=-\frac{8hM^2}{\omega b^3}
+\end{equation}
+for the ray at $\bm x=b\hat{\bm y}$ along $\hat{\bm x}$, whose orbital angular momentum points along $-\hat{\bm z}$. This shift is linear in the wavelength. It serves as a control in Fig.~2 of the Letter and in Table~\ref{tab:freq}. The exact packets with $w=0.075\,b$ and $\omega b=100$ give $9.37$, $8.65$, and $8.17$ for the magnitude of $\delta n_z\,\omega b^3/M^2$ at $b/M=40$, $80$, and $320$, which approaches $8$.
+
+\subsection{Comparison with the action of Ref.~\cite{Akiba2026}}
+The velocity of that work linear in the potential is $\dot{\bm x}=(6M/\omega^2r^3)\chi(\chi\ph-\hat{\bm r})$. On the ray $\bm x=(t,b,0)$ it gives the displacement $\delta y=2Mb/\omega^2r^3$, which vanishes at both ends. In between it changes the force $-\omega\partial_yv$ and leaves the momentum
+\begin{equation}
+-2M\omega\int\delta y\Big(\frac1{r^3}-\frac{3b^2}{r^5}\Big)\dd t=\frac{9\pi}4\frac{M^2}{\omega b^4}.
+\end{equation}
+This equals $\partial_b(-3\pi M^2/4\omega b^3)$, the derivative of the last row of Table~\ref{tab:static}, as it must for the same action (\texttt{check\_angle.py}). It is twice the band-dynamics term of Table~I in the Letter, and it does not contain the diffraction and profile terms.
+
+\section{First-order matrix element}
+The script \texttt{check\_first\_order.py} evaluates Eq.~(\Lref{born}) for random momenta and random mass and current multipoles up to the quadrupole. The identity holds to rounding error. The difference between the wave and ray matrix elements stays finite as the scattering angle decreases from $10^{-1}$ to $10^{-4}$, while the matrix element itself grows by six orders of magnitude. The difference is thus a contact term.
+
+\section{Teukolsky's equation at subleading order}
+
+We set $M=1$. With $L=\ell+\frac12$ and $E=A+s(s+1)$, where $A$ is the angular eigenvalue, the angular equation for $\sqrt{\sin\theta}\,S$ has the potential $U=U_0+U_1+U_2$,
+\begin{equation}
+U_0=a^2\omega^2\cos^2\theta-\frac{m^2}{\sin^2\theta}+E_0,\quad
+U_1=-2s\cos\theta\Big(\frac{m}{\sin^2\theta}+a\omega\Big),\quad
+U_2=-\frac{s^2}{\sin^2\theta}+\delta E .
+\end{equation}
+The quantization condition at fixed $L$ and $m$ gives $\delta E=s^2\varepsilon$ with
+\begin{equation}
+\varepsilon=\frac{\oint\dd\theta\,\big[\sin^{-2}\theta\;U_0^{-1/2}+\cos^2\theta\,(m/\sin^2\theta+a\omega)^2\,U_0^{-3/2}\big]}{\oint\dd\theta\,U_0^{-1/2}} .
+\end{equation}
+The radial equation in the tortoise coordinate has the potential $V_0+V_1+V_2$ with
+\begin{equation}
+V_0=\frac{\mathcal R}{(r^2+a^2)^2},\qquad V_1=is\,\frac{4\omega rD-2(r-1)K_r}{(r^2+a^2)^2},
+\end{equation}
+and $V_2$ collecting the terms of second order in $s$, including $\delta E$. The phase density is $V_2/2\sqrt{V_0}-V_1^2/8V_0^{3/2}$. Terms linear in $s$ cancel, and after partial integration one obtains, with $K_r=(r^2+a^2)\omega-am$, $D=r^2-2Mr+a^2$, and $\mathcal R=K_r^2-\lambda D$,
+\begin{equation}
+\Delta_{\ell m}=s^2\,{\rm f.p.}\!\int_{r_t}^\infty\!\frac{\dd r}{\mathcal R^{3/2}}\big[4\omega^2r^2D-4\omega r(r-M)K_r+\lambda(r-M)^2-(\varepsilon-1)\mathcal R\big]
+\label{B1}
+\end{equation}
+for the eigenphase difference $\Delta_{\ell m}=2\delta^{(s)}_{\ell m}-2\delta^{(0)}_{\ell m}$, with overall factor $s^2$. The finite part is computed on a contour in the complex plane that avoids the turning point. In the equatorial limit $\varepsilon-1=-(m+a\omega)/(m-a\omega)$.
+
+\section{Weyl-scalar form}
+
+For signature $(-,+,+,+)$ the middle component $\phi_1$ of a Maxwell field on Kerr obeys the Fackerell-Ipser equation \cite{Fackerell1972,Bini2002,Aksteiner2011}
+\begin{equation}
+(\Box-2\Psi_2)\big[(r-ia\cos\theta)\,\phi_1\big]=0,\qquad\Psi_2=-\frac M{(r-ia\cos\theta)^3}.
+\label{FI}
+\end{equation}
+Along a null geodesic with affine parameter $\lambda$ the potential adds $-\int\Psi_2\,\dd\lambda$ to the phase of a scalar wave, so that
+\begin{equation}
+\Delta_{\ell m}=-s^2\Real\!\int\Psi_2\,\dd\lambda,
+\label{weyl}
+\end{equation}
+averaged over the polar phase of the geodesic with constants $(\ell+\frac12,m,\omega)$ \cite{Carter1968}. Two checks fix its sign and the power of $\zeta=r-ia\cos\theta$. The Coulomb field $\phi_1=Q/\zeta^2$ on Kerr satisfies $(\Box-2\Psi_2)(1/\zeta)=0$ identically (\texttt{check\_identities.py}). For $a=0$ the equation reduces to the Regge-Wheeler equation with $s=1$. Inserting $e^{i(S+\delta)}$ with $(\nabla S)^2=0$ gives $2k^\mu\partial_\mu\delta=-2\Psi_2$, hence $\delta=-\int\Psi_2\,\dd\lambda$. The imaginary part of $\Psi_2$ is odd in $\cos\theta$ and averages to zero. Table~\ref{tab:weyl} compares Eq.~(\ref{weyl}) with Eq.~(\ref{B1}).
+
+\begin{table}[h]
+\caption{$\Delta_{\ell m}$ for $s=1$, $L=80.5$, $M\omega=8$ from Teukolsky's equation at subleading order and from the Weyl scalar (\texttt{check\_identities.py}, 25 digits working precision).}
+\label{tab:weyl}
+\begin{tabular}{rrcc}
+\hline\hline
+$a/M$ & $m$ & Eq.~(\ref{B1}) & Eq.~(\ref{weyl})\\
+\hline
+$0$ & $80$ & $3.3720122391523\times10^{-3}$ & $3.3720122391409\times10^{-3}$\\
+$0.5$ & $80$ & $3.2520503198022\times10^{-3}$ & $3.2520503197899\times10^{-3}$\\
+$0.9$ & $80$ & $3.1855503405646\times10^{-3}$ & $3.1855503405514\times10^{-3}$\\
+$0.9$ & $-80$ & $3.7371447262373\times10^{-3}$ & $3.7371447262272\times10^{-3}$\\
+$0.9$ & $40$ & $3.2205749367773\times10^{-3}$ & $3.2205749367651\times10^{-3}$\\
+$0.99$ & $20$ & $3.2421586756593\times10^{-3}$ & $3.2421586756475\times10^{-3}$\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\section{Equatorial closed form}
+
+For equatorial rays Carter's constant is $\lambda=\omega^2(b-a)^2$ and
+\begin{equation}
+\frac{\mathcal R}{\omega^2}=r\big[r^3-(b^2-a^2)r+2M(b-a)^2\big]=r^4\big(1-u^2+2\mu u^3\big),\qquad u=\frac{\sqrt{b^2-a^2}}{r},
+\end{equation}
+with $\mu=M(b-a)^{1/2}/(b+a)^{3/2}$. Since $\Real\Psi_2=-M/r^3$ and $\dd\lambda=r^2\dd r/\sqrt{\mathcal R}$, Eq.~(\ref{weyl}) becomes
+\begin{equation}
+\Delta=\frac{2s^2M}{\omega(b^2-a^2)}\,K(\mu),\qquad K(\mu)=\int_0^{u_1}\frac{u\,\dd u}{\sqrt{1-u^2+2\mu u^3}},
+\label{universal}
+\end{equation}
+where $u_1$ is the smallest positive zero of the root. For $a=0$ this is the curve of Ref.~\cite{Almeida2026}. The critical value $\mu_c=3^{-3/2}$ reproduces the critical impact parameters $5.1962M$, $2.8444M$, and $6.8323M$ for $a/M=0$, $0.9$, and $-0.9$. The latitudinal phase of the ray is $2\int\nu\,\dd r/\sqrt{\mathcal R}=\pi+\Theta(\mu)$ with
+\begin{equation}
+\Theta(\mu)=2\int_0^{u_1}\frac{\dd u}{\sqrt{1-u^2+2\mu u^3}}-\pi=4\mu+\frac{15\pi}4\mu^2+\dots,\qquad K(\mu)=1+\frac{3\pi}4\mu+\dots
+\end{equation}
+
+\emph{Sum over partial waves.} The helicity-preserving amplitude between two equatorial directions is a sum over $\ell$ and $m$ of $[S_{\ell m}(\pi/2)]^2e^{im\phi}e^{2i\delta_{\ell m}}$ \cite{Dolan2008}. Near the equator $U_0+U_1$ is the potential of a harmonic oscillator in $x=\cos\theta$ with frequency $\nu=\sqrt{m^2-a^2\omega^2}$ and center $x_s=-s(m+a\omega)/\nu^2$. With $2\delta\simeq{\rm const}-n\Theta$ the sum over $n=\ell-|m|$ is Mehler's formula with equal arguments,
+\begin{equation}
+\sum_n\rho^n\psi_n(\xi)^2=\frac{1}{\sqrt{\pi(1-\rho^2)}}\exp\Big[-\xi^2\,\frac{1-\rho}{1+\rho}\Big],\qquad \rho=e^{-i\Theta},\quad \xi^2=\nu x_s^2,
+\end{equation}
+and $(1-\rho)/(1+\rho)=i\tan(\Theta/2)$. The displacement therefore contributes the phase
+\begin{equation}
+-\nu x_s^2\tan\frac\Theta2=-\frac{s^2}{\omega}\frac{(b+a)^{1/2}}{(b-a)^{3/2}}\tan\frac\Theta2 .
+\end{equation}
+The remaining sum over $m$ is stationary at the classical value and leaves the first-order phase unchanged. Adding $\Delta$ and using $M/(b^2-a^2)=\mu\,(b+a)^{1/2}(b-a)^{-3/2}$ gives the phase of light at a fixed direction relative to the scalar wave,
+\begin{equation}
+\Phi=\frac{s^2}{\omega}\frac{(b+a)^{1/2}}{(b-a)^{3/2}}\Big[2\mu K(\mu)-\tan\frac{\Theta(\mu)}{2}\Big],
+\label{closed}
+\end{equation}
+valid for $\Theta<\pi$. The bracket in Eq.~(\ref{closed}) is $2\mu+\frac{3\pi}2\mu^2-2\mu-\frac{15\pi}8\mu^2+\dots=-\frac{3\pi}8\mu^2+O(\mu^3)$, so that at second order in $G$
+\begin{equation}
+\Phi=-\frac{3\pi s^2}{8\,\omega}\,\frac{M^2}{(b-a)^{1/2}(b+a)^{5/2}}.
+\label{twoPM}
+\end{equation} An independent expansion to first order in $a$, which keeps the spheroidal mixing of $\ell$ and $\ell\pm1$ explicitly, gives the same $O(G)$ and $O(G^2)$ terms (\texttt{partial\_wave\_map.py}).
+
+Table~\ref{tab:schw} compares Eq.~(\ref{closed}) at $a=0$ with published values. Table~\ref{tab:fixedwkb} shows that sums over exact spheroidal functions converge to Eq.~(\ref{closed}) with increasing frequency. For $a\le0$ the difference falls as $\omega^{-2}$. For $a=0.9M$ it levels off near $10^{-4}$ because of the cutoff: at $M\omega=64$ it drops from $8.6\times10^{-5}$ to $2.4\times10^{-5}$ when the two cutoffs are doubled. These sums use the scalar phase at leading semiclassical order, which is common to both waves, and a cutoff $e^{-(n/n_0)^2}$ with $n_0=30$ and 60 followed by extrapolation in $n_0^{-2}$. Table~\ref{tab:fixed} repeats the test with eigenphase differences from the exact solution of Teukolsky's equation.
+
+\begin{table}[h]
+\begin{minipage}[t]{0.36\textwidth}
+\caption{$\omega b^3\Phi_s/s^2M^2$ for $a=0$ from Eq.~(\ref{closed}) and from Table~I of Ref.~\cite{Almeida2026}.}
+\label{tab:schw}
+\input{tables/schw}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}
+\caption{Fixed-direction phase $\Phi_1$ from partial-wave sums with the phase differences of Eq.~(\ref{weyl}), and Eq.~(\ref{closed}).}
+\label{tab:fixedwkb}
+\input{tables/fixedwkb}
+\end{minipage}
+\end{table}
+
+\begin{table}[h]
+\caption{Fixed-direction phase $\Phi_1$ from partial-wave sums with exact Teukolsky phase differences, and Eq.~(\ref{closed}).}
+\label{tab:fixed}
+\input{tables/fixed}
+\end{table}
+
+\section{Exact eigenphases}
+
+The script \texttt{teukolsky.py} integrates the radial Teukolsky equation for $s=0,-1,-2$ from the Frobenius series at the outer horizon by Taylor steps with 140-bit arithmetic, and reads off the ratio of outgoing to incoming amplitude from the asymptotic series. The angular eigenvalue comes from a spectral matrix with Rayleigh-quotient refinement in the same precision. Eigenphases are defined up to a multiple of $\pi$ that is common to all $\ell$ and does not affect the comparison.
+
+For $a=0$ the differences are $5.682915\times10^{-4}$, $1.327127\times10^{-4}$, and $2.849080\times10^{-4}$ for $(M\omega,\ell)=(10,200)$, $(10,400)$, and $(20,400)$. The corresponding values in Table~II of Ref.~\cite{Almeida2026} are $5.682852\times10^{-4}$, $1.327065\times10^{-4}$, and $2.849049\times10^{-4}$. The relative differences are $1.1\times10^{-5}$, $4.7\times10^{-5}$, and $1.1\times10^{-5}$. Our values agree within $8\times10^{-6}$ with the semiclassical values of the same table, $5.682874\times10^{-4}$, $1.327125\times10^{-4}$, and $2.849075\times10^{-4}$.
+
+Table~\ref{tab:order} shows the approach to Eq.~(\ref{weyl}) with frequency, Table~\ref{tab:inclined} the dependence on the inclination, and Table~\ref{tab:spin2} the case $s=2$. 
+
+\begin{table}[h]
+\begin{minipage}[t]{0.56\textwidth}
+\caption{$\Delta_{\ell m}$ for $s=1$ at $b\simeq10M$ and increasing frequency.}
+\label{tab:order}
+\input{tables/order}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\caption{$\Delta_{\ell m}$ for $s=2$, $\ell=80$, $M\omega=8$.}
+\label{tab:spin2}
+\input{tables/spin2}
+\end{minipage}
+\end{table}
+
+\begin{table}[h]
+\caption{$\Delta_{\ell m}$ for inclined orbits, $s=1$, $\ell=80$, $M\omega=8$.}
+\label{tab:inclined}
+\input{tables/inclined}
+\end{table}
+
+\section{Finite packets on Kerr}
+
+\subsection{Wave side}
+The incoming amplitude is
+\begin{equation}
+\bm F(\hat{\bm k})=e^{-\omega^2w^2(1-\hat k_x)-i\omega b\hat k_y}\,\frac{\mathcal P\bm e_0}{|\mathcal P\bm e_0|},\qquad\bm e_0=\frac{\hat{\bm y}+ih\hat{\bm z}}{\sqrt2}.
+\end{equation}
+For the scalar wave the vector factor is absent. The amplitude is expanded in harmonics of spin weight $-h$ by Gauss-Legendre quadrature. The expansion is complete to $10^{-12}$. For each $m$ a matrix $B$ takes spherical to spheroidal waves, and the outgoing state is $B\,e^{2i\delta}B^{T}$ times the incoming one. The mean direction is a sum of closed-form matrix elements of $\hat k_y$ between $m$ and $m\pm1$. Each frequency can be treated by itself, because the hole is stationary.
+
+The eigenphases are those of \texttt{teukolsky.py}, computed on a grid of 21 values of $\ell$ and, for $a\ne0$, five values of $\ell-|m|$. After subtraction of leading semiclassical terms the remainder is fitted by a polynomial. The absorbed part of the wave is negligible for these impact parameters.
+
+\subsection{Ray side}
+At fixed frequency the distribution (\Lref{W}), integrated along the ray, depends on $\hat{\bm K}$ and on the transverse position. With $\kappa=(1-q^2/4\omega^2)^{1/2}$ the momenta are $\kappa\hat{\bm K}\pm\bm q/2\omega$ in units of $\omega$, and the measure contains the Jacobian $\kappa$. The factor $\kappa$ must be kept: without it the static shifts would change by $-45\pi/32$. The average over the bundle is a Gauss-Hermite sum over two directions and two positions. Each ray is a Kerr geodesic, integrated in Mino time from past to future infinity. Without a hole the two sides agree to $10^{-16}$, and they agree for the incoming direction to the same accuracy.
+
+\subsection{Results}
+Table~\ref{tab:packet} lists the shifts after extrapolation in the packet width, Table~\ref{tab:extrap} the limits $M/b\to0$, and Table~\ref{tab:freq} the dependence on frequency.
+The spin is $|a|=0.8M$. The rotation columns are the parts odd in $a$. They contain terms of relative order $a^2/b^2$, which vanish in the limit.
+
+\begin{table}[h]
+\caption{Shift of the exit direction, static part in units of $M^2/\omega^2b^4$ and rotation part in units of $aM^2/\omega^2b^5$, after extrapolation in the packet width (\texttt{packet\_test.py}).}
+\label{tab:packet}
+\input{tables/packet}
+\end{table}
+
+\begin{table}[h]
+\caption{Weak-field limits from cubic polynomials in $M/b$ through the four points with $b\ge40M$, $\omega b=100$.}
+\label{tab:extrap}
+\input{tables/extrap}
+\end{table}
+
+\begin{table}[h]
+\caption{Frequency dependence at $b=40M$, $w=4M$. In-plane shifts $\delta n$ and $\mathcal D_Y/R$ for light, and out-of-plane shift for $h=1$, $a=0$ along the orbital angular momentum.}
+\label{tab:freq}
+\input{tables/freq}
+\end{table}
+
+\section{Files}
+\begin{tabular}{@{}ll@{}}
+\texttt{check\_maxwell.py} & constitutive relations, Eq.~(\Lref{maxwell})\\
+\texttt{check\_first\_order.py} & Eq.~(\Lref{born}) and contact terms\\
+\texttt{moyal\_projection.py}, \texttt{check\_projection.py} & band Hamiltonian, Eqs.~(\ref{band}) and (\ref{H2})\\
+\texttt{eikonal\_2pm.py}, \texttt{static\_comparison.py} & Eq.~(\Lref{Phi}), Table~\ref{tab:static}\\
+\texttt{check\_velocity.py}, \texttt{check\_angle.py} & local velocities and their integrals\\
+\texttt{coefficient.py}, \texttt{scalar\_symbol.py} & Eqs.~(\Lref{delta2}) and (\Lref{diff})\\
+\texttt{symbol\_calculus.py}, \texttt{light\_minus\_scalar.py} & double commutator, Table~\ref{tab:gen}\\
+\texttt{wkb\_kerr.py}, \texttt{weyl\_phase.py}, \texttt{check\_identities.py} & Eqs.~(\ref{B1})--(\ref{universal})\\
+\texttt{fixed\_direction.py}, \texttt{partial\_wave\_map.py} & Eqs.~(\ref{closed}) and (\ref{twoPM}), Tables~\ref{tab:schw}--\ref{tab:fixed}\\
+\texttt{teukolsky.py}, \texttt{run\_exact.py} & exact eigenphases\\
+\texttt{exact\_phases.py}, \texttt{packet.py}, \texttt{rays.py}, \texttt{packet\_test.py} & finite packets, Tables~\ref{tab:packet}--\ref{tab:freq}\\
+\texttt{make\_figures.py} & figures\\
+\end{tabular}
+\par\bigskip\bigskip
+
+\bibliography{refs}
+\end{document}
