@@ -7,3 +7,4 @@ __pycache__/
 *.out
 *Notes.bib
 code/teukolsky_fast
+code/first_order_tail

@@ -6,7 +6,7 @@ Both fits are weighted with the rounding error of a direction, NOISE=2e-16 (the 
 truncation error TRUNC=2e-6 relative (the residuals of step 1 for b<=320M).  For the rotation part, a difference of two
 runs, rounding matters at b=640M.
 The central value uses D=3, lambdabar/w<=0.2, w/b<=0.12, b>=40M and degree 5.  The uncertainty is the propagated rounding
-error plus the largest change under the variations listed in VAR.  No theoretical coefficient enters."""
+error plus the largest change under the variations listed in VAR, added linearly.  No theoretical coefficient enters."""
 import csv,os,sys
 import numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__));DATA=os.path.join(HERE,'..','data');TAB=os.path.join(HERE,'..','tables')
@@ -29,7 +29,7 @@ def limit(R,key,bmin=40,bmax=640,deg=5,**kw):
     x=40/np.array(bs);X=np.stack([x**i for i in range(deg+1)],-1);P=np.linalg.pinv(X/s[:,None]);c=P@(y/s)
     return c[0],np.linalg.norm(P[0]),c*40.**np.arange(deg+1),np.abs(X@c-y).max()
 VAR=(('order of the width fit, 2',dict(D=2,emax=.125,fmax=.1)),('order of the width fit, 4',dict(D=4)),('lambdabar/w<=1/7',dict(emax=1/7)),('w/b<=0.10',dict(fmax=.10)),('w/b>=0.06',dict(fmin=.0599)),
-     ('without omega b=300',dict(wb=(50,70,100,140,200))),('degree in M/b, 4',dict(deg=4)),('degree in M/b, 6',dict(deg=6)),('b>=60M',dict(bmin=60)),('b<=320M',dict(bmax=320)),('weights, TRUNC=1e-5',dict(trunc=1e-5)))
+     ('without omega b=300',dict(wb=(50,70,100,140,200))),('degree in M/b, 3',dict(deg=3)),('degree in M/b, 4',dict(deg=4)),('degree in M/b, 6',dict(deg=6)),('b>=60M',dict(bmin=60)),('b<=320M',dict(bmax=320)),('weights, TRUNC=1e-5',dict(trunc=1e-5)))
 def summary(R):
     """{key: (value, uncertainty, variations, polynomial coefficients in M/b, rounding part)}"""
     res={}
@@ -37,6 +37,10 @@ def summary(R):
         v,e,c,r=limit(R,k);V=[(n,limit(R,k,**kw)) for n,kw in VAR];V=[(n,x[0]-v) for n,x in V if x]
         res[k]=(v,e+max(abs(d) for _,d in V),V,c,e)
     return res
+def leave_out(R,key):
+    """change of the limit when one impact parameter is omitted (degree 5 and 4) or the degree is lowered with all points"""
+    v=limit(R,key)[0];f=lambda b,d:limit([r for r in R if r['b']!=b],key,deg=d)[0]-v;BS=sorted({r['b'] for r in R})
+    return [('$b=%dM$ omitted'%b,f(b,5),f(b,4)) for b in BS]+[('all points, degree %d'%d,limit(R,key,deg=d)[0]-v,None) for d in (4,3)]
 def single(R,key,b,wb):
     """fit at one frequency only: 1, (w/b)^2, (w/b)^4, (lambdabar/w)^2"""
     q=[r for r in R if r['kind']==key[0] and r['b']==b and r['omega_b']==wb and 1/(wb*r['w_over_b'])<=.2002]
@@ -54,10 +58,15 @@ def tables(R,res):
         fh.write('predicted & '+' & '.join('$%.*f$'%(dec(k)+1,PRED[k]) for k in (Q[0],Q[2],Q[1],Q[3],Q[5],Q[4]))+'\\\\\n'+head+'\\end{tabular}\n')
     with open(os.path.join(TAB,'variation.tex'),'w') as fh:
         ks=(Q[0],Q[2],Q[1],Q[3],Q[5],Q[4]);fh.write('\\begin{tabular}{l'+'r'*6+'}\n'+head+' & \\multicolumn{3}{c}{static, change in $10^{-4}$} & \\multicolumn{3}{c}{rotation, change in $10^{-3}$}\\\\\nvariation & scalar & band & energy & scalar & band & energy\\\\\n\\hline\n')
-        tr={'lambdabar/w<=1/7':'$\\bar\\lambda/w\\le1/7$','w/b<=0.10':'$w/b\\le0.10$','w/b>=0.06':'$w/b\\ge0.06$','without omega b=300':'without $\\omega b=300$','degree in M/b, 4':'degree 4 in $M/b$','degree in M/b, 6':'degree 6 in $M/b$','b>=60M':'$b\\ge60M$','b<=320M':'$b\\le320M$',
+        tr={'lambdabar/w<=1/7':'$\\bar\\lambda/w\\le1/7$','w/b<=0.10':'$w/b\\le0.10$','w/b>=0.06':'$w/b\\ge0.06$','without omega b=300':'without $\\omega b=300$','degree in M/b, 3':'degree 3 in $M/b$','degree in M/b, 4':'degree 4 in $M/b$','degree in M/b, 6':'degree 6 in $M/b$','b>=60M':'$b\\ge60M$','b<=320M':'$b\\le320M$',
             'order of the width fit, 2':'$i+j\\le2$ ($\\bar\\lambda/w\\le1/8$, $w/b\\le0.1$)','order of the width fit, 4':'$i+j\\le4$','weights, TRUNC=1e-5':'truncation error $10^{-5}$ in the weights'}
         for i,(n,_) in enumerate(VAR): fh.write(tr[n]+' & '+' & '.join('$%+.1f$'%(res[k][2][i][1]*(1e4 if k[0]=='static' else 1e3)) for k in ks)+'\\\\\n')
         fh.write('\\hline\nrounding error & '+' & '.join('$%.1f$'%(res[k][4]*(1e4 if k[0]=='static' else 1e3)) for k in ks)+'\\\\\ntotal uncertainty & '+' & '.join('$%.1f$'%(res[k][1]*(1e4 if k[0]=='static' else 1e3)) for k in ks)+'\\\\\n'+head+'\\end{tabular}\n')
+    with open(os.path.join(TAB,'leaveout.tex'),'w') as fh:      # leave-one-out in b
+        ks=(Q[0],Q[2],Q[1],Q[3],Q[5],Q[4]);LO=[leave_out(R,k) for k in ks]
+        fh.write('\\begin{tabular}{l'+'r'*6+'}\n'+head+' & \\multicolumn{3}{c}{static, change in $10^{-4}$} & \\multicolumn{3}{c}{rotation, change in $10^{-3}$}\\\\\nfit & scalar & band & energy & scalar & band & energy\\\\\n\\hline\n')
+        for i in range(len(LO[0])): fh.write(LO[0][i][0]+' & '+' & '.join('$%+.1f$'%(L_[i][1]*(1e4 if k[0]=='static' else 1e3)) for k,L_ in zip(ks,LO))+'\\\\\n')
+        fh.write('\\hline\ntotal uncertainty & '+' & '.join('$%.1f$'%(res[k][1]*(1e4 if k[0]=='static' else 1e3)) for k in ks)+'\\\\\n'+head+'\\end{tabular}\n')
     with open(os.path.join(TAB,'single.tex'),'w') as fh:        # one-frequency fits
         w=(100,140,200,300);fh.write('\\begin{tabular}{rl'+'c'*5+'}\n'+head+'$b/M$ & shift & $\\omega b=100$ & $140$ & $200$ & $300$ & all frequencies\\\\\n\\hline\n')
         for b in (40,80,160,320):
@@ -75,6 +84,7 @@ def main():
     for k in Q:
         v,s,V,c,e=res[k];print(k,'%.4f +- %.4f (rounding %.4f)  predicted %.4f  rel %.1e +- %.1e'%(v,s,e,PRED[k],v/PRED[k]-1,s/abs(v)),'  poly',np.round(c,1))
         for n,d in V: print('      %-28s %+.5f'%(n,d))
+        print('      leave one b out, degree 5 (4):',' '.join('%s %+.1e (%+.1e)'%(n.split('=')[1].split('$')[0],x,y) for n,x,y in leave_out(R,k) if y is not None))
     for i,(p,q) in enumerate(((Q[2],Q[0]),(Q[5],Q[3]))): print(('static','rotation')[i],'band dynamics = band-position light minus scalar: %.4f'%(res[p][0]-res[q][0]),' predicted %.4f'%(PRED[p]-PRED[q]))
     for i,(p,q) in enumerate(((Q[1],Q[2]),(Q[4],Q[5]))): print(('static','rotation')[i],'metric of the packet = difference of the two bundles: %.4f'%(res[p][0]-res[q][0]),' predicted %.4f'%(PRED[p]-PRED[q]))
     for k in Q:

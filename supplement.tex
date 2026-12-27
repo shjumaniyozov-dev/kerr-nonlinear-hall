@@ -225,30 +225,85 @@ This equals $\partial_b(-3\pi M^2/4\omega b^3)$, the derivative of the last row 
 \section{First-order theorem}
 
 \subsection{Conditions and scope}
-The statement $[\delta n_h]_{O(G)}=0$ of Eq.~(\Lref{theorem}) rests on three conditions. The lens is stationary. Its sources lie inside a radius $r_{\rm s}$ and the field outside is vacuum. The Wigner function (\Lref{W}) of the packet and its counterpart with $\bm S$ between the amplitudes are negligible within $r_{\rm s}+O(\bar\lambda)$ of the source. Three levels must be kept apart.
+The statement $[\delta n_h]_{O(G)}=0$ of Eq.~(\Lref{theorem}) rests on three conditions. (a) The lens is stationary, its sources lie inside a radius $r_{\rm s}$, and the field outside is vacuum. (b) The sources $\sigma$ and $\bm j$ defined below are integrable, or limits of integrable sources such as a finite set of point multipoles. (c) The packet is localized: its amplitude $\bm F(\bm k)$ is a smooth function that falls faster than any power of $w|\bm k-\omega\hat{\bm x}|$, with $\bar\lambda\ll w\ll b-r_{\rm s}$. Three levels must be kept apart.
 
-(i) \emph{Identities at any wavelength.} Equation~(\Lref{born}) for the matrix element, and Eqs.~(\Lref{kernel}) and (\Lref{rem}) for the difference between wave and rays, hold for any $\bar\lambda$ and any packet, also one that overlaps with the lens.
+(i) \emph{Identities at any wavelength.} Equation~(\Lref{born}) for the matrix element, and Eqs.~(\Lref{kernel}) and (\Lref{rem}) for the difference between wave and rays, need (a) and (b) only. They hold for any $\bar\lambda$ and any packet with smooth amplitude, also for one that overlaps with the lens. Waves of different frequency do not mix at a stationary lens, so the identities hold for each frequency by itself.
 
-(ii) \emph{Cancellation at all algebraic orders.} If the packet passes outside, the remainder (\Lref{rem}) is $O(e^{-(b-r_{\rm s})^2/w^2})+O(e^{-(b-r_{\rm s})/\bar\lambda})$. No power of $\bar\lambda/b$ or $w/b$ survives.
+(ii) \emph{Cancellation at all algebraic orders.} With (c) the remainder (\Lref{rem}) is smaller than any power of $\bar\lambda/w$ and $w/b$. The size of the remainder is estimated below.
 
-(iii) \emph{Not covered.} The theorem does not hold inside matter, and it says nothing about orders beyond the first in $G$ or about a displacement of the centroid that stays finite as $R\to\infty$.
+(iii) \emph{Not covered.} Inside matter the vacuum argument no longer guarantees cancellation. The theorem also says nothing about orders beyond the first in $G$ or about a displacement of the centroid that stays finite as $R\to\infty$.
+
+\subsection{Sources of finite extent}
+A distribution supported at a single point is a finite sum of derivatives of a $\delta$ function. The exterior multipole series of an extended lens is infinite, and its convergence for $r>r_{\rm s}$ does not make it the field of a source at the origin. The proof therefore does not use this series.
+
+\emph{Continuation.} At first order in $G$ a gauge exists in which the exterior field is given by $\delta v$ and $\bm w$ with $\nabla^2\delta v=0$, $\nabla^2\bm w=0$, and $\nabla\cdot\bm w=0$, all decreasing at infinity \cite{Thorne1980}. The flux of $\bm w$ through a sphere around the lens vanishes. The only harmonic field with flux, $\nabla(1/r)$, is removed by $t\to t+{\rm const}/r$. Hence $\bm w=\nabla\times\bm a$ for $r>r_{\rm s}$ with a smooth $\bm a$. Let $\chi(r)$ be a smooth function that is 1 for $r\ge r_{\rm s}$ and 0 near the origin, where $r_{\rm s}$ is taken slightly larger than the lens. Then $\chi\,\delta v$ and $\nabla\times(\chi\bm a)$ are smooth in all space, equal the true fields outside, and the second is free of divergence. We use these names for the continued fields. The operator that corrects for the true interior acts only in $r\le r_{\rm s}$. Its matrix elements in the packet contain two factors of the tail of $\bm F(\bm x)$ there, and they obey the same estimates as the terms kept.
+
+\emph{Potentials.} The sources $\sigma=-\nabla^2\delta v$ and $\bm j=-\nabla^2\bm w$ vanish for $r>r_{\rm s}$, and $\nabla\cdot\bm j=0$. Because the fields vanish at infinity, $\delta v(\bm q)=\sigma(\bm q)/q^2$ and $\bm w(\bm q)=\bm j(\bm q)/q^2$ without an additional harmonic part. Let
+\begin{equation}
+\bm A=\bm x\times\bm B,\qquad\bm B(\bm x)=\int_1^\infty t\,\bm j(t\bm x)\,\dd t .
+\label{Adef}
+\end{equation}
+Since $\nabla\cdot\bm j=0$, also $\nabla\cdot\bm B=0$. With $(\bm x\cdot\nabla)\,\bm j(t\bm x)=t\,\partial_t\,\bm j(t\bm x)$ a partial integration gives $(\bm x\cdot\nabla)\bm B=-\bm j-2\bm B$, and therefore
+\begin{equation}
+\nabla\times\bm A=\bm x\,\nabla\cdot\bm B-2\bm B-(\bm x\cdot\nabla)\bm B=\bm j .
+\end{equation}
+For $r>r_{\rm s}$ the argument $t\bm x$ stays outside the source for all $t\ge1$, so $\bm A=0$ there. Near the origin $\bm A$ grows at most as $1/r$ for bounded $\bm j$, which adds no term at the origin to the curl. It is integrable, $\int|\bm A|\,\dd^3x\le\frac12r_{\rm s}\int|\bm j|\,\dd^3x$. This gives $\bm w(\bm q)=i\bm q\times\bm A(\bm q)/q^2$ with $\bm A$ supported in $r\le r_{\rm s}$. Another choice $\bm A+\nabla\zeta$ with $\zeta$ of compact support leaves Eq.~(\Lref{rem}) unchanged, because $\bm q\cdot\bm u'^\dagger\bm S\bm u=0$ on shell.
+
+\emph{Regularity.} The kernel $\mathcal K$ behaves as $1/2\pi u$ at small $u$ and is integrable in the plane, with $\int\mathcal K\,\dd^2u=\frac12$. Hence $\mathcal K$ folded with $\bar\sigma$ is integrable for every integrable $\sigma$. The gradient in Eq.~(\Lref{kernel}) can be moved to $W$ by partial integration, and so can the one in the Faraday term. For a smooth amplitude that falls fast, $W$ and $W_{S,i}$ are smooth and fall fast in $\bm x$ and $\bm K$, and all integrals converge. If the sources are derivatives of $\delta$ functions, more derivatives are moved to $W$ in the same way.
+
+\subsection{Size of the remainder}
+\emph{Kernel.} The integrand in Eq.~(\Lref{kernel}) is positive, $r\ge u$, and $(1+r)e^{-r}/r^3$ decreases. This gives $\mathcal K\le(1+u)e^{-u}/2\pi u^3$ and, in the same way, $|\mathcal K'|\le(3+3u+u^2)e^{-u}/2\pi u^4$. At transverse distance $\rho>r_{\rm s}$ from the origin
+\begin{equation}
+|\bm\Delta|\le\frac{|\bm K|}{\pi}\,\frac{3+3u+u^2}{u^4}\,e^{-u}\int|\sigma|\,\dd^3x,\qquad u=2|\bm K|(\rho-r_{\rm s}).
+\end{equation}
+The Faraday term vanishes for $\rho>r_{\rm s}$.
+
+\emph{General packets.} Let $\bm F$ be a smooth, rapidly decreasing function of $w(\bm k-\omega\hat{\bm x})$ times $e^{-ibk_y}$. Then $W$ is a rapidly decreasing function of $(\bm x-b\hat{\bm y})/w$ and $w(\bm K-\omega\hat{\bm x})$. The first variable makes the contribution of $\rho\le r_{\rm s}+O(\bar\lambda)$ smaller than any power of $w/b$. The second makes the contribution of small $|\bm K|$, where the range of the kernel grows, smaller than any power of $\bar\lambda/w$. This proves Eq.~(\Lref{theorem}).
+
+\emph{Gaussian packets.} For the amplitude $\exp[-\omega^2w^2(1-\hat k_x)]$ on the sphere $|\bm k|=\omega$, the weight at $\hat{\bm K}=\hat{\bm x}$ and distance $x$ from the center of the packet is an integral over $e^{i\bm q\cdot\bm x-2\omega^2w^2(1-\kappa)}$ with $\kappa=(1-q^2/4\omega^2)^{1/2}$. Its saddle point gives, up to algebraic factors,
+\begin{equation}
+|W|\sim\exp\Big\{-\frac{2w^2}{\bar\lambda^2}\Big[1-\Big(1-\frac{x^2\bar\lambda^2}{w^4}\Big)^{1/2}\Big]\Big\}\;\;(x<w^2/\bar\lambda),\qquad|W|\sim e^{-2w^2/\bar\lambda^2}\;\;(x>w^2/\bar\lambda).
+\label{tail}
+\end{equation}
+The first form lies below $e^{-x^2/w^2}$. The second does not fall exponentially with $x$. It comes from the waves at large angles to the axis, which the Gaussian on the sphere contains with this weight. The product of Eq.~(\ref{tail}) with $e^{-2(\rho-r_{\rm s})/\bar\lambda}$, $\rho=b-x$, never exceeds the largest of the three terms
+\begin{equation}
+e^{-(b-r_{\rm s})^2/w^2},\qquad e^{-(b-r_{\rm s})/\bar\lambda},\qquad e^{-2w^2/\bar\lambda^2}.
+\label{bounds}
+\end{equation}
+The third term dominates for narrow packets, $2w^2<\bar\lambda(b-r_{\rm s})$. It is still smaller than any power of $\bar\lambda/w$.
+
+\emph{Numbers.} For a point lens, $r_{\rm s}\to0$, the double integral over $\bm K$ and $\bm q$ can be evaluated with enough digits to resolve the remainder. Table~\ref{tab:tail} gives it as a fraction of the first-order ray deflection by the mass (\texttt{check\_first\_order\_tail.py} for the scalar wave, \texttt{first\_order\_tail.cpp} for light). It never exceeds the largest term of Eq.~(\ref{bounds}) by more than a factor of order one, and for $2w^2<\bar\lambda b$ it follows the third term. For light the table also contains the Faraday term of a spin along the orbital axis with $J/Mb=0.02$, the largest value in the packet runs, which have $J/M=0.8M$ and $b\ge40M$. The packets behind Table~II of the Letter have $\omega b\ge50$, $\omega w\ge5$, and $w\le0.12\,b$. The largest term in Eq.~(\ref{bounds}) is then at most $e^{-50}=1.9\times10^{-22}$, reached for $\omega b=50$ or $\omega w=5$. For $\omega b=50$ and $\omega w=5$ the remainder is $1.9\times10^{-22}$ for the scalar wave and $3.2\times10^{-22}$ for light. This is the origin of the bound $10^{-21}$ in the Letter. For $\omega b=100$ we evaluated the scalar wave only, with a smaller result. The two programs give the same scalar values in all digits shown, except for $\omega b=50$, $\omega w=6$, where the 113-bit sum for light is accurate to about $10\%$. These numbers are the size of the analytic remainder at first order in $G$. They are not a statement about the accuracy of the numerical packets, which is limited by rounding at $2\times10^{-16}$ of a direction.
+
+\begin{table}[h]
+\caption{First-order remainder, Eq.~(\Lref{rem}), divided by the first-order ray deflection, for a point lens and the Gaussian packets of the Letter, and the three terms of Eq.~(\ref{bounds}).}
+\label{tab:tail}
+\input{tables/tail}
+\end{table}
 
 \subsection{Position-space form}
 The same result can be read in position space. At first order in $G$ the wave receives the momentum $-\omega\int\dd t\int\dd^3x\,\bm F^\dagger(\nabla\delta v+h\,S_i\nabla w_i)\bm F$, where $\bm F$ is the free field. For the static part this is the gradient of $\delta v$ averaged with the time-integrated energy density. For free waves the time integral of $e^{i(|\bm K+\bm q/2|-|\bm K-\bm q/2|)t}$ is $2\pi(\omega/|\bm K|)\,\delta(\hat{\bm K}\cdot\bm q)$, whereas straight rays give $2\pi\,\delta(\hat{\bm K}\cdot\bm q)$. At given $\bm K$ the energy density of the wave integrated over time is therefore $(1-\nabla_\perp^2/4K^2)^{1/2}$ applied to that of the rays. This operator can be moved to the potential. On a harmonic function it acts as unity, and what is left is
 \begin{equation}
 \big[(1-\nabla_\perp^2/4K^2)^{1/2}-1\big]\,\delta v=\frac{1}{4K^2}\,\frac{1}{1+(1-\nabla_\perp^2/4K^2)^{1/2}}\,\big(-\nabla_\perp^2\delta v\big),
 \end{equation}
-where $\delta v$ stands for its integral along the ray. The last factor is the source. With $1/(1+x)=\int_0^\infty e^{-t(1+x)}\dd t$ and the Poisson-type kernel of $e^{-t(1+s^2)^{1/2}}$ in two dimensions one obtains $\mathcal K$ of Eq.~(\Lref{kernel}). The integrand is positive, $r\ge u$, and $(1+r)e^{-r}/r^3$ decreases, which gives the bound $\mathcal K\le(1+u)e^{-u}/2\pi u^3$. The script \texttt{check\_first\_order\_packet.py} confirms the kernel by numerical Fourier transformation.
+where $\delta v$ stands for its integral along the ray. The last factor is the source $\bar\sigma$ of finite extent. With $1/(1+x)=\int_0^\infty e^{-t(1+x)}\dd t$ and the Poisson-type kernel of $e^{-t(1+s^2)^{1/2}}$ in two dimensions one obtains $\mathcal K$ of Eq.~(\Lref{kernel}). The script \texttt{check\_first\_order\_packet.py} confirms the kernel by numerical Fourier transformation.
 
 \subsection{Tests}
 The script \texttt{check\_first\_order.py} evaluates Eq.~(\Lref{born}) for random momenta and random mass and current multipoles up to the quadrupole. The identity holds to rounding error. The difference between the wave and ray matrix elements stays finite as the scattering angle decreases from $10^{-1}$ to $10^{-4}$, while the matrix element itself grows by six orders of magnitude.
 
-Finite packets are tested by \texttt{check\_first\_order\_packet.py}. The lens has a mass, a spin $\bm J$ in a general direction, and random mass and current quadrupoles. The wave side is the double integral of the exact on-shell matrix element over the sphere $|\bm k|=\omega$. The ray side is the average of the first-order kick over the weights (\Lref{recipe}) in position space, a separate quadrature. Table~\ref{tab:first} shows that the two agree within $2\times10^{-10}$ for $w\le0.17\,b$, once the tail of the packet no longer reaches the source. For wider packets the difference grows as the tail does. The common value does not depend on the width, on the wavelength, or on the helicity, because the kick is a harmonic function of the transverse position.
+Finite packets are tested in two ways. In \texttt{check\_first\_order\_packet.py} the lens is a point and has a mass, a spin $\bm J$ in a general direction, and random mass and current quadrupoles. The wave side is the double integral of the exact on-shell matrix element over the sphere $|\bm k|=\omega$. The ray side is the average of the first-order kick over the weights (\Lref{recipe}) in position space, a separate quadrature. Table~\ref{tab:first} shows that the two agree within $3\times10^{-10}$ of the deflection for $w\le0.17\,b$, once the tail of the packet no longer reaches the source. This number is the numerical agreement of two quadratures. It is not the size of the analytic remainder, which is much smaller for these packets, Eq.~(\ref{bounds}). For wider packets the difference grows as the tail does. The common value does not depend on the width, on the wavelength, or on the helicity, because the kick is a harmonic function of the transverse position.
 
 \begin{table}[h]
 \caption{First-order exit direction of light in units of $GM/b$ for a lens with $J=(0.3,-0.2,0.5)\,Mb$ and random quadrupole moments of order $0.1\,Mb^2$, $h=1$. Values for $h=-1$ differ by less than the last column.}
 \label{tab:first}
 \input{tables/firstorder}
+\end{table}
+
+The script \texttt{check\_first\_order\_compact.py} tests Eqs.~(\Lref{kernel}) and (\Lref{rem}) for sources of finite extent, without multipoles. The source $\sigma$ is a sum of three blobs and $\bm A$ a sum of two, each proportional to $(1-|\bm x-\bm c|^2/R^2)^4$ with radius $R$ between $0.2\,b$ and $0.3\,b$ and center $\bm c$ off the origin, so that $r_{\rm s}=0.54\,b$. The packet is a pulse with the amplitude $\exp[-\frac12w^2|\bm k-\omega_0\hat{\bm x}|^2-ibk_y]$ and a spread of frequencies. It may overlap with the lens, so that the remainder is not small. Three quantities are computed by separate quadratures: the wave from the matrix element in Fourier space with its poles $1/q^2$, the rays from the first-order kicks in position space, and the remainder from the convolution (\Lref{kernel}) in position space. Table~\ref{tab:compact} shows that the wave minus the rays equals the remainder within $10^{-8}$ of the deflection, while the remainder itself falls from $9\times10^{-4}$ to $3\times10^{-13}$ as the packet leaves the lens. The script also checks Eq.~(\ref{Adef}): the curl of $\bm A$ reproduces $\bm j$ within the error of the finite differences, $10^{-5}$ of its size, and $\bm A=0$ outside $r_{\rm s}$.
+
+\begin{table}[h]
+\caption{Test with sources of finite extent. In-plane component of the exit direction at first order in $G$: wave minus rays, and Eq.~(\Lref{rem}), both divided by the ray deflection. The last column is the length of the vector difference of the two.}
+\label{tab:compact}
+\input{tables/firstcompact}
 \end{table}
 
 \section{Teukolsky's equation at subleading order}
@@ -421,7 +476,20 @@ At fixed frequency the distribution (\Lref{W}), integrated along the ray, depend
 
 \emph{Input.} The function $\bm F(\bm k)$ is complex. Its modulus gives the angular spectrum. Its phase $-\omega b\hat k_y$ gives the position of the packet, and the variation of that phase over the sphere gives the correlation of position and direction. The polarization enters through the product $\bm F^\dagger(\bm k_-)\cdot\bm F(\bm k_+)$, whose phase contains the Berry connection and whose modulus contains the metric. The energy density and the angular spectrum alone would not determine $W_\omega$.
 
-\emph{Sign of the weights.} $W_\omega$ is real and may be negative, and the average $\sum_jW_jn_j/\sum_jW_j$ does not require positive weights. For the Gaussian packets the negative part, integrated over $\bm x$ at $\hat{\bm K}=\hat{\bm x}$, is $3\times10^{-3}$ of the total for $\omega w=2$, $10^{-6}$ for $\omega w=3$, and at the level of rounding error, below $10^{-15}$, for $\omega w\ge5$ (\texttt{check\_wigner.py}). All packets in the tables have $\omega w\ge5$.
+\emph{Sign of the weights.} $W_\omega$ is real and may be negative, and the average $\sum_jW_jn_j/\sum_jW_j$ does not require positive weights. We define the negative part at a direction $\hat{\bm K}$ as
+\begin{equation}
+\eta(L)=\frac{\int_{|\bm x-\bm x_0|<Lw}\max(-W_\omega,0)\,\dd^2x}{\int_{|\bm x-\bm x_0|<Lw}W_\omega\,\dd^2x},
+\label{eta}
+\end{equation}
+with $\bm x_0$ the center of the packet. The radius must be stated, because beyond $x\simeq w^2/\bar\lambda$ the distribution oscillates with an amplitude that falls only algebraically, Eq.~(\ref{tail}). At $\hat{\bm K}=\hat{\bm x}$ the weight depends on $|\bm x-\bm x_0|$ alone, and Eq.~(\Lref{recipe}) reduces to a Hankel transform, $W_\omega\propto\int q\,\dd q\,\kappa^{p}\,e^{-2\omega^2w^2(1-\kappa)}J_0(q|\bm x-\bm x_0|)$ with $p=3$ for the energy density of light and $p=1$ for the scalar wave and the band-position bundle. Table~\ref{tab:eta} gives $\eta$ from this form with 40 digits. The first sign change lies near $x=w^2/\bar\lambda$. For $\omega w\ge5$ it is at $5.05w$ or farther out, whereas the outermost of the 12 nodes per axis is at $4.0w$ or less.
+
+In the runs the weights at the $12^4$ nodes are computed in double precision. The sum of the negative ones is below $3\times10^{-16}$ of the total for all $\omega w$ between 5 and 36 and for all three weights. It stays at this level when the number of points in $\bm q$ is raised from $44^2$ to $60^2$ and $80^2$, and the largest change of any normalized weight is $4\times10^{-15}$. With $14^4$ nodes it is below $5\times10^{-14}$. This is rounding error and no property of $W_\omega$. A sum over nodes cannot bound the continuous distribution; for that we use Table~\ref{tab:eta}. All packets in the tables have $\omega w\ge5$ (\texttt{check\_wigner.py}).
+
+\begin{table}[h]
+\caption{Negative part $\eta(L)$, Eq.~(\ref{eta}), at $\hat{\bm K}=\hat{\bm x}$, and distance $x_1$ of the first sign change of $W_\omega$ from the center. ``Scalar'' also applies to the band-position bundle.}
+\label{tab:eta}
+\input{tables/eta}
+\end{table}
 
 \emph{Two references.} In the energy-density bundle the product of amplitudes is used as it stands. In the band-position bundle the overlap $\hat{\bm u}_-^\dagger\hat{\bm u}_+$ of the polarization vectors is divided by its modulus $(1+\hat{\bm k}_-\cdot\hat{\bm k}_+)/2=\kappa^2$. The first moments are the same. The second moments at $\hat{\bm K}=\hat{\bm x}$ are $w^2/2+3\bar\lambda^2/4$ and $w^2/2+\bar\lambda^2/4$ per axis. They differ by $\bar\lambda^2/2=g_{ii}$, and the numerical values agree with this to five digits. The scalar wave has the same second moment as the band-position bundle.
 
@@ -450,7 +518,11 @@ Then $c_{00}(b)$, Table~\ref{tab:packet}, is fitted by a polynomial of degree 5 
 \end{table}
 
 \subsection{Uncertainty}
-Table~\ref{tab:budget} lists the effect of the numerical parameters on single packets: the number of partial waves, the degree of the phase fit, and the number of rays. Table~\ref{tab:variation} lists the change of the limits under variations of the fits. The uncertainty of a limit is the propagated rounding error plus the largest entry of its column. The predictions do not enter it.
+Table~\ref{tab:budget} lists the effect of the numerical parameters on single packets: the number of partial waves, the degree of the phase fit, and the number of rays. Table~\ref{tab:variation} lists the change of the limits under variations of the fits.
+
+\emph{Rule for the uncertainty.} The number in parentheses in Table~II of the Letter is $u=u_{\rm r}+\max_i|\Delta_i|$. Here $u_{\rm r}$ is the rounding error propagated through both weighted fits, and $\Delta_i$ is the change of the limit under the $i$th variation in Table~\ref{tab:variation}. The two are added linearly. The variations are not added to each other, since they are not independent. The parameters of Table~\ref{tab:budget} change single packets by less than the largest entries of Table~\ref{tab:variation}. The result is rounded up. It is a range of the numerical method and not a standard deviation, and the predictions do not enter it.
+
+\emph{Degree and single points.} The polynomial of degree 5 in $M/b$ has six coefficients for eight values $c_{00}(b)$, so the fit has only two degrees of freedom. We therefore repeated it with lower degrees and without single points. Degrees 3 and 4 with all points are in Table~\ref{tab:variation}. A polynomial of degree 2 does not describe the data. It leaves residuals of $5.8\times10^{-4}$ for the static shift of the scalar wave, 75 times the assumed truncation error, and would change the limits by up to $1.1\times10^{-3}$ (static) and $0.07$ (rotation). Table~\ref{tab:leaveout} shows the change of each limit when one impact parameter is omitted. The largest changes are $1.5\times10^{-4}$ and $0.023$ for the static and rotation parts. With degree 4 in place of 5 they are $2.3\times10^{-4}$ and $0.022$. All are smaller than the uncertainty of the same column, so the values in Table~II of the Letter do not depend on any single impact parameter.
 
 \begin{table}[h]
 \caption{Change of the scaled shift of one packet, $w/b=0.08$, energy-density bundle, when one numerical parameter is changed (\texttt{packet\_test.py budget}). Same units as Table~\ref{tab:packet}. The standard run keeps partial waves within 8 widths of $\ell=\omega b$, the phase fit of degree $(24,5)$, and $12^4$ rays. A zero means a change below the rounding error.}
@@ -465,16 +537,28 @@ Table~\ref{tab:budget} lists the effect of the numerical parameters on single pa
 \end{table}
 
 \begin{table}[h]
+\caption{Change of the limits $M/b\to0$ when one impact parameter is omitted from the fit of degree 5 in $M/b$.}
+\label{tab:leaveout}
+\input{tables/leaveout}
+\end{table}
+
+\begin{table}[h]
 \caption{Frequency dependence at $b=40M$, $w=4M$. In-plane shifts $\delta n$ and $\mathcal D_Y/R$ for light, and out-of-plane shift for $h=1$, $a=0$ along the orbital angular momentum.}
 \label{tab:freq}
 \input{tables/freq}
 \end{table}
 
-\section{Files}
+\section{Files and reproduction}
+Table~II of the Letter follows from the stored packet data with one command in the folder \texttt{code},
+\begin{center}\texttt{python3 extrapolate.py}\end{center}
+which reads \texttt{data/data\_packet.csv}, prints the six limits with their uncertainties and predictions, and writes Tables~\ref{tab:packet}--\ref{tab:leaveout} and \ref{tab:freq} except Table~\ref{tab:budget}. The command \texttt{python3 packet\_test.py compute 2} recomputes all 464 packet runs from the stored eigenphases on two processor cores in about half an hour. A run from a fresh copy of release v2.0 reproduced all stored values of \texttt{data\_packet.csv} in all ten digits. Release v2.1 has the same data and adds the scripts for Tables~\ref{tab:tail}, \ref{tab:compact}, \ref{tab:eta}, and \ref{tab:leaveout}.
+
 {\small
 \begin{tabular}{@{}ll@{}}
 \texttt{check\_maxwell.py} & constitutive relations, Eq.~(\Lref{maxwell})\\
-\texttt{check\_first\_order.py}, \texttt{check\_first\_order\_packet.py} & first-order theorem, Table~\ref{tab:first}\\
+\texttt{check\_first\_order.py}, \texttt{check\_first\_order\_packet.py} & point lens, Table~\ref{tab:first}\\
+\texttt{check\_first\_order\_compact.py} & extended sources, Table~\ref{tab:compact}\\
+\texttt{check\_first\_order\_tail.py}, \texttt{first\_order\_tail.cpp} & size of the remainder, Table~\ref{tab:tail}\\
 \texttt{moyal\_projection.py}, \texttt{check\_projection.py} & band Hamiltonian, Eqs.~(\ref{band}) and (\ref{H2})\\
 \texttt{eikonal\_2pm.py}, \texttt{static\_comparison.py} & Eq.~(\Lref{Phi}), Table~\ref{tab:static}\\
 \texttt{check\_velocity.py}, \texttt{check\_angle.py} & local velocities and their integrals\\
@@ -485,7 +569,7 @@ Table~\ref{tab:budget} lists the effect of the numerical parameters on single pa
 \texttt{teukolsky.py}, \texttt{run\_exact.py} & exact eigenphases, 140 bits\\
 \texttt{teukolsky\_fast.cpp}, \texttt{check\_fast\_phases.py} & exact eigenphases, 31 digits\\
 \texttt{exact\_phases.py}, \texttt{packet.py}, \texttt{rays.py}, \texttt{packet\_test.py} & finite packets, Table~\ref{tab:budget}\\
-\texttt{check\_wigner.py} & sign and moments of the weights\\
+\texttt{check\_wigner.py} & sign and moments of the weights, Table~\ref{tab:eta}\\
 \texttt{extrapolate.py} & limits and uncertainties, Tables~\ref{tab:packet}--\ref{tab:freq}\\
 \texttt{make\_figures.py} & figures\\
 \end{tabular}}
