@@ -2,36 +2,32 @@
 ray bundle with the same energy-density Wigner function.  M=1; packet at y=+b moving along +x.
 Spin 'a>0' = corotating with the ray (J along -z)."""
 import numpy as np, sys
-from numpy.polynomial.hermite import hermgauss
 from numpy.polynomial.legendre import leggauss
-from scipy.special import digamma
+from exact_phases import leading
 PI=np.pi
 # ---------------------------------------------------------------- wave side
-def fit_phase(fn,w,L0,s):
-    """smooth interpolant of the exact 2 delta(l,|m|); a>0 corotating"""
-    d=np.load(fn);p=d['pts'];v=d['v%d'%s];a=float(d['a'])
-    l,m=p[:,0].astype(float),p[:,1].astype(float)
-    def ld(l,m):
-        L=l+.5
-        return (-4*w*digamma(l+1)+15*PI*w*w/(4*L)+128*w**3/(6*L*L)
-                -a*(4*m*w*w/(l*(l+1))+5*PI*m*w**3/L**3))
-    best=None
-    for par in (0,1):
-        r=v-ld(l,m)-par*PI*l
-        o=np.lexsort((l-m,-l)); q=r[o].copy(); ll=l[o]
-        # unwrap: first along n at the largest l, then inward in l at equal n-index
-        nn=len(np.unique(ll)); q=q.reshape(nn,-1)
-        q=np.unwrap(q,axis=1); q0=np.unwrap(q[:,0]); q=q+(q0-q[:,0])[:,None]
-        jump=max(np.abs(np.diff(q[:6],axis=0)).max(),0)
-        if best is None or jump<best[0]: best=(jump,par,o,q.ravel())
-    jump,par,o,q=best
-    X0,H=L0,0.56*L0
-    x=(l[o]-X0)/H; y=(l[o]-m[o])/l[o]
-    deg=[(i,0) for i in range(19)] if a==0 else [(i,j) for j in range(5) for i in range(19-3*j)]
-    T=lambda x,y:np.stack([np.cos(i*np.arccos(np.clip(x,-1,1)))*y**j for i,j in deg],-1)
+def fit_phase(fn,w,L0,s,ni=25,nj=6,dn=0):
+    """smooth interpolant of the exact 2 delta(l,|m|) up to a constant; a>0 corotating.
+    Leading semiclassical terms plus a polynomial (degree < ni in 1/L, < nj in (l-|m|)/l) through the exact remainder.
+    Returns the function and the largest residual."""
+    d=np.load(fn);p=d['pts'];q=d['g%d'%s];a=float(d['a']);q=q-q.mean()
+    l,m=p[:,0].astype(float),p[:,1].astype(float); lm=int(3*L0)+80
+    psi=np.concatenate([[0],np.cumsum(1/np.arange(1,lm+1,dtype=np.longdouble))]); psi=(psi-psi[int(L0)]).astype(float)   # digamma(l+1)-digamma(L0+1)
+    u=L0/(l+.5); X0,H=(u.max()+u.min())/2,(u.max()-u.min())/2
+    x=(u-X0)/H; y=(l-m)/l; ym=max(y.max(),1e-9)
+    deg=[(i,0) for i in range(ni)] if a==0 else [(i,j) for j in range(nj) for i in range(max(ni-dn*j,1))]
+    T=lambda x,y:np.stack([np.cos(i*np.arccos(np.clip(x,-1,1)))*np.cos(j*np.arccos(np.clip(2*y/ym-1,-1,1))) for i,j in deg],-1)
     A=T(x,y);c,*_=np.linalg.lstsq(A,q,rcond=1e-15)
-    res=np.abs(A@c-q).max()
-    return (lambda l,m:ld(l,m)+T((l-X0)/H,(l-m)/l)@c),res,jump
+    return (lambda l,m:leading(l,m,w,a,psi[np.asarray(l,int)])+T((L0/(l+.5)-X0)/H,(l-m)/l)@c),np.abs(A@c-q).max()
+def mixing(l,V):
+    """orthogonal matrix of eigenvectors of diag(l(l+1))+V, V small and banded.  Fixed-point iteration for
+    B=1+Y: the large integers l(l+1) enter only through exact differences, so rounding is set by |V|."""
+    D=l*(l+1.); n=len(l); gap=D[:,None]-D[None,:]; Y=np.zeros((n,n)); 
+    for it in range(200):
+        VY=V+V@Y; sh=np.diag(VY).copy(); den=gap-sh[None,:]; np.fill_diagonal(den,1.)
+        Z=-VY/den; np.fill_diagonal(Z,0.); e=np.abs(Z-Y).max(); Y=Z
+        if e<1e-17: break
+    B=Y+np.eye(n); return B/np.sqrt((B*B).sum(0))
 class Wave:
     def __init__(s,w,b,wd,h,nsig=8.0):
         """h=0,+1,-1 helicity; wd = packet width parameter"""
@@ -87,8 +83,7 @@ class Wave:
                 ext=np.arange(l0,s.lmax+42); n=len(ext)
                 d=np.where(ext>0,-m*sw/(ext*(ext+1.)),0); o=np.sqrt(((ext+1.)**2-m*m)*((ext+1.)**2-sw*sw)/((2*ext+1.)*(2*ext+3)))/(ext+1)
                 C=np.diag(d)+np.diag(o[:-1],1)+np.diag(o[:-1],-1)
-                H=np.diag(ext*(ext+1.))-aw_code**2*(C@C)+2*aw_code*sw*C
-                ev,B=np.linalg.eigh(H); B=B*np.sign(np.diag(B))
+                B=mixing(ext,-aw_code**2*(C@C)+2*aw_code*sw*C)
                 k=len(ls); cc=np.zeros(n,complex);cc[:k]=c
                 y=B.T@cc; ph=np.zeros(n); lo=ext>=s.lmin*0.6
                 ph[lo]=phase(np.minimum(ext[lo],s.lmax).astype(float),np.minimum(abs(m),s.lmax)*1.)

@@ -6,3 +6,4 @@ __pycache__/
 *.blg
 *.out
 *Notes.bib
+code/teukolsky_fast
